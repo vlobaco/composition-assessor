@@ -1,0 +1,22 @@
+model = "gpt-oss:20b"
+base_url = "http://rachel:11434"
+temperature = 0.3
+proficiency_framework = "data/profiency_framework.txt"
+
+statement = "data/statement_level_2.txt"
+
+[[test_set]]
+path = "data/writing_level_0+.txt"
+label = "0+"
+
+[[test_set]]
+path = "data/writing_level_1.txt"
+label = "1"
+
+[[test_set]]
+path = "data/writing_level_1+.txt"
+label = "1+"
+
+[[test_set]]
+path = "data/writing_level_2.txt"
+label = "2"
