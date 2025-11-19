@@ -1,353 +1,320 @@
 # Composition Assessor
 
-A full-stack web application for assessing and evaluating written compositions, featuring a React frontend and Python backend.
+An LLM-powered writing assessment tool that evaluates written compositions using the ILR (Interagency Language Roundtable) proficiency framework. Features a React frontend and FastAPI backend powered by Ollama.
 
 ## Overview
 
-Composition Assessor is a comprehensive tool designed to help evaluate and provide feedback on written compositions. The application consists of a React-based frontend that provides an intuitive user interface, paired with a Python backend that handles composition processing, storage, and assessment logic.
+Composition Assessor uses local LLM inference through Ollama to provide detailed proficiency assessments of written compositions. The tool analyzes texts across multiple dimensions including grammar accuracy, sentence complexity, vocabulary range, organization, and abstract concept handling.
 
 ## Features
 
-- **Composition Analysis**: Evaluate written compositions with structured criteria
-- **Interactive Interface**: User-friendly React-based interface
-- **Real-time Feedback**: Immediate assessment results
-- **RESTful API**: Backend API for managing compositions and assessments
-- **Data Persistence**: Store and retrieve composition data
-- **Responsive Design**: Works seamlessly across different devices
+- **AI-Powered Assessment**: Uses Ollama for local LLM inference to analyze compositions
+- **ILR Proficiency Levels**: Assigns levels from 0 to 5 (with + modifiers) based on the ILR framework
+- **Detailed Feedback**: Provides justification, observable features analysis, strengths, and areas for improvement
+- **Batch Processing**: Upload and assess multiple files at once
+- **Export to Word**: Download individual or combined assessment reports as Word documents
+- **Responsive UI**: Clean React interface with real-time processing status
+
+## Assessment Output
+
+Each assessment includes:
+
+- **Proficiency Level**: ILR-based level (0, 0+, 1, 1+, 2, 2+, 3, 3+, 4, 4+, 5)
+- **Level Justification**: Detailed explanation with textual evidence
+- **Observable Features**:
+  - Grammar accuracy
+  - Sentence complexity
+  - Vocabulary range
+  - Organization
+  - Abstract concept handling
+- **Strengths**: Specific strengths with examples
+- **Areas for Improvement**: Actionable feedback
 
 ## Technology Stack
 
 ### Frontend
-- **React**: Frontend framework
-- **Create React App**: Project scaffolding and build configuration
-- **JavaScript/JSX**: Primary programming language
-- **CSS**: Styling
+
+- **React 19.2** with Create React App
+- **Lucide React** for icons
+- **Tailwind CSS** (via class utilities)
 
 ### Backend
-- **Python**: Backend programming language
-- **Flask/FastAPI**: Web framework (if applicable)
-- **REST API**: Communication protocol between frontend and backend
+
+- **FastAPI** with Uvicorn
+- **Ollama** Python client for LLM inference
+- **Pydantic** for data validation
 
 ## Prerequisites
 
-Before you begin, ensure you have the following installed:
-- [Node.js](https://nodejs.org/) (version 14 or higher) - for the frontend
-- npm (comes with Node.js) or yarn
-- [Python](https://www.python.org/) (version 3.7 or higher) - for the backend
-- pip (Python package installer)
+### Required Software
+
+1. **Node.js** (v18 or higher)
+   - Download from [nodejs.org](https://nodejs.org/)
+
+2. **Python 3.11+** (required for `tomllib` support)
+   - Download from [python.org](https://www.python.org/)
+
+3. **Ollama** (for local LLM inference)
+   - Install from [ollama.ai](https://ollama.ai/)
+   - Pull your desired model: `ollama pull <model-name>`
+
+### Ollama Setup
+
+The backend connects to an Ollama instance. You can run Ollama locally or on a remote server:
+
+```bash
+# Install Ollama (macOS)
+brew install ollama
+
+# Or download from https://ollama.ai/
+
+# Start Ollama server
+ollama serve
+
+# Pull a model (example)
+ollama pull llama2
+```
 
 ## Installation
 
-### Frontend Setup
+### 1. Clone the Repository
 
-1. Clone the repository:
 ```bash
 git clone https://github.com/vlobaco/composition-assessor.git
 cd composition-assessor
 ```
 
-2. Install frontend dependencies:
+### 2. Frontend Setup
+
 ```bash
+# Install dependencies
 npm install
-```
 
-or if you're using yarn:
-```bash
-yarn install
-```
-
-### Backend Setup
-
-1. Navigate to the backend directory:
-```bash
-cd backend
-```
-
-2. Create a virtual environment (recommended):
-```bash
-python -m venv venv
-
-# On Windows
-venv\Scripts\activate
-
-# On macOS/Linux
-source venv/bin/activate
-```
-
-3. Install Python dependencies (from the provided requirements.txt):
-```bash
-pip install -r requirements.txt
-```
-
-4. Configure the application:
-   - The backend configuration is managed through `config.toml`
-   - All required parameters are already defined in this file
-   - Modify `config.toml` as needed for your environment
-
-5. Start the backend server:
-```bash
-python main.py
-```
-
-The backend API will typically run on `http://localhost:5000` (or the port specified in your configuration).
-
-## Available Scripts
-
-### Frontend Scripts
-
-In the project root directory, you can run:
-
-#### `npm start`
-
-Runs the frontend app in development mode. Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
-
-The page will reload when you make changes. You may also see any lint errors in the console.
-
-#### `npm test`
-
-Launches the test runner in interactive watch mode. See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-#### `npm run build`
-
-Builds the app for production to the `build` folder. It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes. Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-#### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-### Backend Scripts
-
-In the `backend` directory, you can run:
-
-#### `python main.py`
-
-Starts the Python backend server. The API will be available at the configured port (typically `http://localhost:5000`).
-
-#### Development Mode
-
-If using Flask:
-```bash
-export FLASK_ENV=development  # On macOS/Linux
-set FLASK_ENV=development     # On Windows
-python main.py
-```
-
-Or if configured with hot-reloading:
-```bash
-python main.py --reload
-```
-
-## Project Structure
-
-```
-composition-assessor/
-├── backend/                    # Python Backend API
-│   ├── main.py                # Entry point - main application file
-│   ├── requirements.txt       # Python dependencies
-│   ├── config.toml            # Configuration file
-│   ├── models/                # Data models (optional)
-│   ├── routes/                # API routes (optional)
-│   ├── services/              # Business logic (optional)
-│   ├── utils/                 # Helper functions (optional)
-│   └── config.py              # Configuration loader (optional)
-├── public/                     # Static files
-│   ├── index.html
-│   └── ...
-├── src/                        # Frontend source
-│   ├── components/            # React components
-│   ├── services/              # API service calls
-│   ├── utils/                 # Utility functions
-│   ├── App.js
-│   ├── index.js
-│   └── ...
-├── package.json
-└── README.md
-```
-
-## Usage
-
-### Running the Full Application
-
-1. **Start the backend server:**
-```bash
-cd backend
-python main.py
-```
-The API will be available at `http://localhost:5000` (or your configured port)
-
-2. **In a new terminal, start the frontend:**
-```bash
-# From the project root
+# Start development server
 npm start
 ```
-The React app will be available at `http://localhost:3000`
 
-3. The frontend will automatically connect to the backend API for data operations
+The frontend will be available at `http://localhost:3000`
 
-### API Endpoints
-
-The backend provides RESTful API endpoints for managing compositions:
-
-- `GET /api/compositions` - Retrieve all compositions
-- `POST /api/compositions` - Create a new composition
-- `GET /api/compositions/:id` - Retrieve a specific composition
-- `PUT /api/compositions/:id` - Update a composition
-- `DELETE /api/compositions/:id` - Delete a composition
-- `POST /api/compositions/:id/assess` - Assess a composition
-
-(Note: Actual endpoints may vary based on your implementation)
-
-## Development
-
-### Frontend Development
-
-The frontend is built with React and follows standard React development practices:
-
-- Components are located in `src/components/`
-- API calls are handled in `src/services/`
-- Follow React best practices for state management and component composition
-
-### Backend Development
-
-The backend is built with Python and may follow various architectural patterns:
-
-- **main.py**: Entry point for the Python backend application
-- **config.toml**: Configuration file containing all application parameters
-- **Models**: Define data structures (if using ORM like SQLAlchemy)
-- **Routes**: Define API endpoints (if using Flask/FastAPI)
-- **Services**: Contain business logic and composition assessment algorithms
-- **Utils**: Helper functions and utilities
-
-### Python Virtual Environment
-
-It's recommended to use a virtual environment to manage Python dependencies:
+### 3. Backend Setup
 
 ```bash
-# Create virtual environment
-python -m venv venv
+# Navigate to backend directory
+cd backend
 
-# Activate it
-# Windows:
-venv\Scripts\activate
+# Create virtual environment
+python -m venv .venv
+
+# Activate virtual environment
 # macOS/Linux:
-source venv/bin/activate
+source .venv/bin/activate
+# Windows:
+.venv\Scripts\activate
 
 # Install dependencies
 pip install -r requirements.txt
 ```
 
-### Configuration
+### 4. Configure the Backend
 
-The backend uses a `config.toml` file for configuration management. All required parameters are already defined in this file, including:
+Edit `backend/config.toml` to match your Ollama setup:
 
-- Server settings (port, host)
-- Database configuration (if applicable)
-- API settings
-- Application-specific parameters
-
-To modify the configuration:
-
-1. Open `backend/config.toml`
-2. Update the parameters as needed for your environment
-3. Save the file and restart the backend server
-
-Example `config.toml` structure:
 ```toml
-[server]
-port = 5000
-host = "localhost"
+# LLM Configuration
+model = "gpt-oss:20b"              # Your Ollama model name
+base_url = "http://localhost:11434" # Ollama server URL
+temperature = 0.3                   # Lower = more deterministic
 
-[database]
-url = "your_database_url"
-
-[app]
-debug = true
+# Assessment Framework
+proficiency_framework = "data/profiency_framework.txt"
 ```
 
-**Note:** The actual parameters in your `config.toml` may differ based on your application's specific needs.
+**Configuration Options:**
 
-### Common Python Dependencies
+| Parameter | Description | Example |
+|-----------|-------------|---------|
+| `model` | Ollama model to use | `llama2`, `mistral`, `gpt-oss:20b` |
+| `base_url` | Ollama server URL | `http://localhost:11434` |
+| `temperature` | LLM temperature (0.0-1.0) | `0.3` |
+| `proficiency_framework` | Path to ILR framework file | `data/profiency_framework.txt` |
 
-The backend includes a `requirements.txt` file with all necessary dependencies. Common packages may include:
+### 5. Start the Backend
 
-- **Flask** or **FastAPI**: Web framework for building APIs
-- **toml** or **tomli**: TOML file parsing for configuration
-- **python-dotenv**: Load environment variables (if needed)
-- **requests**: HTTP library for making API calls
-- **SQLAlchemy**: SQL toolkit and ORM (if using database)
-- **pandas**: Data manipulation (if processing composition data)
-- **nltk** or **spaCy**: Natural language processing (for text analysis)
-- **flask-cors** or **fastapi.middleware.cors**: Handle CORS
-
-All dependencies are already listed in `requirements.txt`. Simply install them with:
 ```bash
-pip install -r requirements.txt
+cd backend
+python main.py
 ```
 
-## Learn More
+The API will be available at `http://localhost:8000`
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Usage
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Running the Application
 
-### Additional Resources
+1. **Start Ollama** (if not already running):
 
-- [Code Splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-- [Analyzing the Bundle Size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-- [Making a Progressive Web App](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-- [Advanced Configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-- [Deployment](https://facebook.github.io/create-react-app/docs/deployment)
-- [Troubleshooting](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+   ```bash
+   ollama serve
+   ```
 
-## Deployment
+2. **Start the backend**:
 
-### Frontend Deployment
+   ```bash
+   cd backend
+   source .venv/bin/activate  # or .venv\Scripts\activate on Windows
+   python main.py
+   ```
 
-The React frontend can be deployed to various platforms:
+3. **Start the frontend** (in a new terminal):
 
-- **Vercel**: Connect your GitHub repository for automatic deployments
-- **Netlify**: Deploy with continuous integration from GitHub
-- **GitHub Pages**: Use `npm run build` and deploy the `build` folder
-- **AWS S3 + CloudFront**: Host static files on AWS
+   ```bash
+   npm start
+   ```
 
-### Backend Deployment
+4. **Open the application**: Navigate to `http://localhost:3000`
 
-The Python backend can be deployed to:
+### Assessing Compositions
 
-- **Heroku**: Easy deployment with Git integration and Procfile
-- **PythonAnywhere**: Python-specific hosting platform
-- **AWS EC2/Elastic Beanstalk**: Scalable cloud hosting
-- **DigitalOcean**: VPS hosting with full control
-- **Railway/Render**: Modern platform-as-a-service options with Python support
-- **Google Cloud Run**: Containerized Python applications
+1. Click the upload area or drag files to upload compositions
+2. Supported formats: `.txt`, `.doc`, `.docx`, `.pdf`
+3. Click "Assess All Files" to begin assessment
+4. View detailed results by clicking on each file
+5. Download reports individually or all at once
 
-Make sure to:
-- Create a `requirements.txt` file with all dependencies (already included)
-- Update `config.toml` with production settings
-- Configure CORS to allow your frontend domain
-- Set up a production database (if applicable)
-- Enable HTTPS for secure communication
-- Use a production WSGI server like Gunicorn (for Flask) or Uvicorn (for FastAPI)
+## API Reference
 
-## Contributing
+### Endpoints
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+#### Health Check
 
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+```http
+GET /health
+```
+
+Returns `{"status": "healthy"}` if the server is running.
+
+#### Assess Composition
+
+```http
+POST /assess
+Content-Type: multipart/form-data
+```
+
+**Request Body:**
+
+- `file`: The composition file to assess (text file)
+
+**Response:**
+
+```json
+{
+  "level": "2",
+  "justification": "Detailed explanation with textual evidence...",
+  "observable_features": {
+    "grammar_accuracy": "Assessment with examples",
+    "sentence_complexity": "Assessment with examples",
+    "vocabulary_range": "Assessment with examples",
+    "organization": "Assessment with examples",
+    "abstract_concept_handling": "Assessment with examples"
+  },
+  "strengths": ["Strength 1", "Strength 2"],
+  "improvements": ["Improvement 1", "Improvement 2"]
+}
+```
+
+## Project Structure
+
+```text
+composition-assessor/
+├── backend/
+│   ├── main.py                 # FastAPI application entry point
+│   ├── config.toml             # Application configuration
+│   ├── requirements.txt        # Python dependencies
+│   ├── src/
+│   │   └── assessment_tool.py  # Core LLM assessment logic
+│   └── data/
+│       └── profiency_framework.txt  # ILR proficiency criteria
+├── src/
+│   ├── App.js                  # Main React component
+│   ├── App.css                 # Component styles
+│   └── index.js                # React entry point
+├── data/
+│   └── writing_level_*.txt     # Sample compositions for testing
+├── public/
+│   └── index.html              # HTML template
+└── package.json                # Node.js dependencies
+```
+
+## Development
+
+### Frontend Development
+
+```bash
+# Start development server with hot reload
+npm start
+
+# Run tests
+npm test
+
+# Build for production
+npm run build
+```
+
+### Backend Development
+
+```bash
+cd backend
+
+# Run with auto-reload
+uvicorn main:app --reload --host 0.0.0.0 --port 8000
+```
+
+### Adding a New Assessment Model
+
+1. Pull the model with Ollama: `ollama pull <model-name>`
+2. Update `config.toml` with the new model name
+3. Restart the backend server
+
+## Troubleshooting
+
+### Common Issues
+
+#### CORS Errors
+
+- Ensure the backend is running on port 8000
+- Check that `http://localhost:3000` is in the CORS allowed origins in `main.py`
+
+#### Ollama Connection Failed
+
+- Verify Ollama is running: `ollama list`
+- Check the `base_url` in `config.toml` matches your Ollama server
+- Ensure the specified model is pulled: `ollama pull <model-name>`
+
+#### Python Version Error
+
+- This project requires Python 3.11+ for `tomllib` support
+- Check version: `python --version`
+
+#### Assessment Returns Error
+
+- Check the Ollama logs for model errors
+- Verify the model can handle the prompt size
+- Try a smaller or different model
+
+## Key Dependencies
+
+### Backend Dependencies
+
+- `fastapi` - Modern web framework
+- `uvicorn` - ASGI server
+- `ollama` - Ollama Python client
+- `pydantic` - Data validation
+- `python-multipart` - File upload handling
+
+### Frontend Dependencies
+
+- `react` - UI framework
+- `lucide-react` - Icon components
 
 ## License
 
@@ -360,8 +327,3 @@ This project is open source and available under the [MIT License](LICENSE).
 ## Support
 
 If you encounter any issues or have questions, please [open an issue](https://github.com/vlobaco/composition-assessor/issues) on GitHub.
-
-## Acknowledgments
-
-- Built with [Create React App](https://github.com/facebook/create-react-app)
-- Powered by [React](https://reactjs.org/)
